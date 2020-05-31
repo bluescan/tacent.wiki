@@ -13,3 +13,6 @@ This wiki is currently acting as a scratchpad for Tacent installation instructio
     cmake .. -GNinja -DCMAKE_BUILD_TYPE=Debug
     ninja install
     ninja -v install
+
+    cmake .. -GNinja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=clang -DCMAKE_C_COMPILER=clang
+
