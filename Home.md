@@ -2,14 +2,14 @@ This wiki is currently acting as a scratchpad for Tacent installation instructio
 
 # Ubuntu
 
-sudo apt-get install clang
-sudo apt-get install ninja-build
-Got VS Code Insiders from snap store.
-update-alternatives --config c++     # Choose clang
-update-alternatives --config cc      # Choose clang
+    sudo apt-get install clang
+    sudo apt-get install ninja-build
+    Got VS Code Insiders from snap store.
+    update-alternatives --config c++     # Choose clang
+    update-alternatives --config cc      # Choose clang
 
-# mkdir etc.
-cmake .. -GNinja
-cmake .. -GNinja -DCMAKE_BUILD_TYPE=Debug
-ninja install
-ninja -v install
+    # mkdir etc.
+    cmake .. -GNinja
+    cmake .. -GNinja -DCMAKE_BUILD_TYPE=Debug
+    ninja install
+    ninja -v install
