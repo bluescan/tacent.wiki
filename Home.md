@@ -4,7 +4,9 @@ This wiki is currently acting as a scratchpad for Tacent installation instructio
 
     sudo apt-get install clang
     sudo apt-get install ninja-build
-    Got VS Code Insiders from snap store.
+    sudo apt-get install libx11-dev
+
+    Got VS Code Insiders from snap store. If you want to use Clang:
     update-alternatives --config c++     # Choose clang
     update-alternatives --config cc      # Choose clang
 
