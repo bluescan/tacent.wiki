@@ -19,3 +19,15 @@ Some experiments with NeuQuant and scolorq spatial quantization.
 | NeuQuant 32 Colour | SColorQ 32 Colour |
 | ------------------ | ----------------- |
 ![Written_PAL5BIT_neuquant](https://user-images.githubusercontent.com/19311462/208858298-0a961361-2576-4d5f-a802-9b0885d0754a.png) | ![Written_PAL5BIT_scolorq](https://user-images.githubusercontent.com/19311462/208858319-f04f58b2-eb65-458a-ad9e-69dbf74fd3bc.png)
+
+| NeuQuant 64 Colour | SColorQ 64 Colour |
+| ------------------ | ----------------- |
+![Written_PAL6BIT_neuquant](https://user-images.githubusercontent.com/19311462/208871310-eeaee057-902f-4a2d-8f58-94864be4f85a.png) | ![Written_PAL6BIT_scolorq](https://user-images.githubusercontent.com/19311462/208871346-fd390309-f8c5-4451-9c79-de7e78ea0445.png)
+
+| NeuQuant 128 Colour | SColorQ 128 Colour |
+| ------------------ | ----------------- |
+![Written_PAL7BIT_neuquant](https://user-images.githubusercontent.com/19311462/208871382-12013fb5-19ec-41e3-89cc-e90a39ba721a.png) | ![Written_PAL7BIT_scolorq](https://user-images.githubusercontent.com/19311462/208871408-a63f49ea-9a3a-4c1c-ad75-b824146e4167.png)
+
+| NeuQuant 256 Colour | SColorQ 256 Colour |
+| ------------------ | ----------------- |
+![Written_PAL8BIT_neuquant](https://user-images.githubusercontent.com/19311462/208871429-6c10a872-1c84-4ffb-aa89-376f5db99a8a.png) | ![Written_PAL8BIT_scolorq](https://user-images.githubusercontent.com/19311462/208871458-f2f97142-51b0-4586-af96-1d595048f89a.png)
