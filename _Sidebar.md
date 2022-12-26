@@ -3,6 +3,6 @@
 * [Build][buildtag]
 * [Quantization][quanttag]
 
-[hometag]: https://github.com/tacent/wiki/Home
-[buildtag]: https://github.com/tacent/wiki/Building
-[quanttag]: https://github.com/tacent/wiki/Quantization
+[hometag]: https://github.com/bluescan/tacent/wiki/Home
+[buildtag]: https://github.com/bluescan/tacent/wiki/Build
+[quanttag]: https://github.com/bluescan/tacent/wiki/Quantization
