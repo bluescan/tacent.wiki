@@ -1,4 +1,10 @@
-Some experiments with NeuQuant and scolorq spatial quantization.
+Tacent supports 4 different methods of image colour quantization. Quantization is the process of selecting a subset of colours (N) from a space of colours (K) where N < K. Basically an attempt to create a good palette. This is a hard problem as it relates to human perception and how the human eye responds to different frequencies. The 4 algorithms in use by Tacent are:
+1. Fixed.  This is only here for completeness. It is simply a fixed palette. It is not adaptive since it does not attempt to inspect the image pixels to generate the best palette.
+2. NeuQuant.  This is a high quality quantiler that uses a neural net (Anthony Dekker, 1994). It works best on higher numbers of palette colours.
+3. Scolorq/Spatial.  This is a slow but very high quality quantizer when choosing a small number of colours. This is the best choice when quantizing to 32 colours or fewer. (Derrick Coetzee, 2006).
+4. Wu.  Another high-quality quantiler for larger colour sets (128 and larger). Greedy orthogonal bipartition of RGB space. this algorithm is both fast and gives good results (Xiaolin Wu, 1995).
+
+This page Some experiments with NeuQuant and scolorq spatial quantization.
 
 | Original | NeuQuant 256 Colour | Img 3 |
 | -------- | ------------------- | ----- |
