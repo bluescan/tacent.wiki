@@ -4,9 +4,7 @@ Tacent supports 4 different methods of image colour quantization. Quantization i
 3. Scolorq/Spatial.  This is a slow but very high quality quantizer when choosing a small number of colours. This is the best choice when quantizing to 32 colours or fewer. It has dithering _built-in_ giving it an advantage for fewer colours. (Derrick Coetzee, 2006).
 4. Wu.  Another high-quality quantiler for larger colour sets (128 and larger). Greedy orthogonal bipartition of RGB space. this algorithm is both fast and gives good results (Xiaolin Wu, 1995).
 
-
 Below are some tests quantizing the same source image using the different methods. Fixed (non-adaptive) will always produce inferior results since it doesn't inspect the image pixels. 
-
 | Original Image |
 | -------------- |
 ![Dock512](https://user-images.githubusercontent.com/19311462/209552671-58e18610-f528-4233-96ed-69891f9825db.png)
@@ -21,7 +19,6 @@ The next 4 images are the results of quantizing to 256 colours (the maximum pale
 ![Written_QuantizedSpatial_256Colours](https://user-images.githubusercontent.com/19311462/209553528-4012c526-d208-465d-84b2-65ea7d5c57f9.png) | ![Written_QuantizedFixed_256Colours](https://user-images.githubusercontent.com/19311462/209577723-8009b155-9c81-4f59-b49c-5e410fdcc52d.png) |
 
 The story changes a bit when we reduce the number colours to 32. Below you can see SColorQ producing the best results, although Wu still does a really good job.
-
 | Neu Quant 32 Colour | Wu 32 Colour |
 | ------------------- | ------------ |
 ![Written_QuantizedNeu_032Colours](https://user-images.githubusercontent.com/19311462/209580197-5a91dd6f-489a-47a5-9b80-6781ba6a5ecb.png) | ![Written_QuantizedWu_032Colours](https://user-images.githubusercontent.com/19311462/209580207-25932be3-19f4-4e10-a37a-595e425fbfe8.png) |
@@ -30,4 +27,11 @@ The story changes a bit when we reduce the number colours to 32. Below you can s
 | ----------------- | --------------- |
 ![Written_QuantizedSpatial_032Colours](https://user-images.githubusercontent.com/19311462/209580222-b4baa3d4-32ef-4770-a3a7-51d99e6444f8.png) | ![Written_QuantizedFixed_032Colours](https://user-images.githubusercontent.com/19311462/209580229-a70928de-19e0-4944-8914-0e00feb5474b.png) |
 
-The following 4 animated pngs show how the different 
+The following 4 animated pngs show how the different algorithms converge over the first 100 colours. They all start at 2 colours and end at 100. Speed is 10 FPS with a 3 second pause on the first and last frame.
+| Neu Quant Progression | Wu Progression |
+| --------------------- | -------------- |
+![MultiFramePause](https://user-images.githubusercontent.com/19311462/209580756-aca9536c-d857-4ae5-89b0-7bc8ec6e5553.png) | ![MultiFramePause](https://user-images.githubusercontent.com/19311462/209580776-101504a1-a958-45bd-810d-18e1624d99a5.png)
+
+| SColorQ Progression | Fixed Progression |
+| ------------------- | ----------------- |
+![MultiFramePause](https://user-images.githubusercontent.com/19311462/209580792-91fcd0b1-ef34-4e35-b1cc-fe9dcabec098.png) | ![MultiFramePause](https://user-images.githubusercontent.com/19311462/209580796-0fffb541-110e-44ad-8690-1281b790b0ae.png)
