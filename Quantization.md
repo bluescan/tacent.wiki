@@ -4,20 +4,16 @@ Tacent supports 4 different methods of image colour quantization. Quantization i
 3. Scolorq/Spatial.  This is a slow but very high quality quantizer when choosing a small number of colours. This is the best choice when quantizing to 32 colours or fewer. (Derrick Coetzee, 2006).
 4. Wu.  Another high-quality quantiler for larger colour sets (128 and larger). Greedy orthogonal bipartition of RGB space. this algorithm is both fast and gives good results (Xiaolin Wu, 1995).
 
-This page Some experiments with NeuQuant and scolorq spatial quantization.
+Below are some tests quantizing the same source imagge using the different methods. Since 'fixed' quantization is pretty-much guaranteed to produce inferior results, it is included at the end.
 
-| Original | NeuQuant 256 Colour | Img 3 |
-| -------- | ------------------- | ----- |
-![Dock512](https://user-images.githubusercontent.com/19311462/208856115-531072fc-8b17-4f14-9b1e-b066f7fb263d.png) | ![Written_PAL8BIT_neuquant](https://user-images.githubusercontent.com/19311462/208858344-5052b1f4-fd85-447b-987a-d370cdd29602.png) | ![MultiFrame2](https://user-images.githubusercontent.com/19311462/209493857-bd73e93c-f576-40c6-964d-b281281542a6.png)
+| Original Image |
+| -------------- |
+![Dock512](https://user-images.githubusercontent.com/19311462/209552671-58e18610-f528-4233-96ed-69891f9825db.png)
 
-
-
-Fixed
-![MultiFrame2](https://user-images.githubusercontent.com/19311462/209493857-bd73e93c-f576-40c6-964d-b281281542a6.png)
-
-Neu
-![MultiFrame2](https://user-images.githubusercontent.com/19311462/209494495-5baeedb5-5f00-4e3b-8417-a1b8e76be65e.png)
-
+The next 3 images are the results quantizing to 256 colours (the maximum palette size for all 4 quantizers).
+| Neu Quant 256 Colour | Spatial 256 Colour | Wu 256 Colour |
+| -------------------- | ------------------ | ------------- |
+![Written_QuantizedNeu_256Colours](https://user-images.githubusercontent.com/19311462/209553513-70b65f2a-7d9d-4826-af0a-6a12b4d641c3.png) | ![Written_QuantizedSpatial_256Colours](https://user-images.githubusercontent.com/19311462/209553528-4012c526-d208-465d-84b2-65ea7d5c57f9.png) | ![Written_QuantizedWu_256Colours](https://user-images.githubusercontent.com/19311462/209553541-92b323e3-bdfc-4e79-a992-13c2fc7e8434.png) |
 
 | NeuQuant 4 Colour | SColorQ 4 Colour |
 | ----------------- | ---------------- |
