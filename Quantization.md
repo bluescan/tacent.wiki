@@ -1,8 +1,15 @@
 Some experiments with NeuQuant and scolorq spatial quantization.
 
 | Original | NeuQuant 256 Colour |
-| -------- | ---------------- |
+| -------- | ------------------- |
 ![Dock512](https://user-images.githubusercontent.com/19311462/208856115-531072fc-8b17-4f14-9b1e-b066f7fb263d.png) | ![Written_PAL8BIT_neuquant](https://user-images.githubusercontent.com/19311462/208858344-5052b1f4-fd85-447b-987a-d370cdd29602.png)
+
+Fixed
+![MultiFrame2](https://user-images.githubusercontent.com/19311462/209493857-bd73e93c-f576-40c6-964d-b281281542a6.png)
+
+Neu
+![MultiFrame2](https://user-images.githubusercontent.com/19311462/209494495-5baeedb5-5f00-4e3b-8417-a1b8e76be65e.png)
+
 
 | NeuQuant 4 Colour | SColorQ 4 Colour |
 | ----------------- | ---------------- |
