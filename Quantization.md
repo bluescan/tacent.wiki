@@ -27,7 +27,7 @@ The story changes a bit when we reduce the number colours to 32. Below you can s
 | ----------------- | --------------- |
 ![Written_QuantizedSpatial_032Colours](https://user-images.githubusercontent.com/19311462/209580222-b4baa3d4-32ef-4770-a3a7-51d99e6444f8.png) | ![Written_QuantizedFixed_032Colours](https://user-images.githubusercontent.com/19311462/209580229-a70928de-19e0-4944-8914-0e00feb5474b.png) |
 
-The following 4 animated pngs show how the different algorithms converge over the first 100 colours. They all start at 2 colours and end at 100. Speed is 10 FPS with a 3 second pause on the first and last frame.
+The following 4 animated pngs show how the different algorithms converge over the first 100 colours. They all start at 2 colours and end at 100. Animations are running at 10 FPS with a 3 second pause on the first and last frame. On the final frame SColorQ is still producing better results than both Neu and Wu, however it's very slow -- you get to choose between quality and speed up to ~200 colours -- at least with this test image. After that mark Wu looks, to me, like it pulls ahead (unfortunately a 256-colour progression produced filesizes too big for the wiki).
 | Neu Quant Progression | Wu Progression |
 | --------------------- | -------------- |
 ![MultiFramePause](https://user-images.githubusercontent.com/19311462/209580756-aca9536c-d857-4ae5-89b0-7bc8ec6e5553.png) | ![MultiFramePause](https://user-images.githubusercontent.com/19311462/209580776-101504a1-a958-45bd-810d-18e1624d99a5.png)
