@@ -1,19 +1,27 @@
 Tacent supports 4 different methods of image colour quantization. Quantization is the process of selecting a subset of colours (N) from a space of colours (K) where N < K. Basically an attempt to create a good palette. This is a hard problem as it relates to human perception and how the human eye responds to different frequencies. The 4 algorithms in use by Tacent are:
 1. Fixed.  This is only here for completeness. It is simply a fixed palette. It is not adaptive since it does not attempt to inspect the image pixels to generate the best palette.
 2. NeuQuant.  This is a high quality quantiler that uses a neural net (Anthony Dekker, 1994). It works best on higher numbers of palette colours.
-3. Scolorq/Spatial.  This is a slow but very high quality quantizer when choosing a small number of colours. This is the best choice when quantizing to 32 colours or fewer. (Derrick Coetzee, 2006).
+3. Scolorq/Spatial.  This is a slow but very high quality quantizer when choosing a small number of colours. This is the best choice when quantizing to 32 colours or fewer. It has dithering _built-in_ giving it an advantage for fewer colours. (Derrick Coetzee, 2006).
 4. Wu.  Another high-quality quantiler for larger colour sets (128 and larger). Greedy orthogonal bipartition of RGB space. this algorithm is both fast and gives good results (Xiaolin Wu, 1995).
 
-Below are some tests quantizing the same source imagge using the different methods. Since 'fixed' quantization is pretty-much guaranteed to produce inferior results, it is included at the end.
+
+Below are some tests quantizing the same source image using the different methods. Fixed (non-adaptive) will always produce inferior results since it doesn't inspect the image pixels. 
 
 | Original Image |
 | -------------- |
 ![Dock512](https://user-images.githubusercontent.com/19311462/209552671-58e18610-f528-4233-96ed-69891f9825db.png)
 
-The next 3 images are the results quantizing to 256 colours (the maximum palette size for all 4 quantizers).
-| Neu Quant 256 Colour | Spatial 256 Colour | Wu 256 Colour |
-| -------------------- | ------------------ | ------------- |
-![Written_QuantizedNeu_256Colours](https://user-images.githubusercontent.com/19311462/209553513-70b65f2a-7d9d-4826-af0a-6a12b4d641c3.png) | ![Written_QuantizedSpatial_256Colours](https://user-images.githubusercontent.com/19311462/209553528-4012c526-d208-465d-84b2-65ea7d5c57f9.png) | ![Written_QuantizedWu_256Colours](https://user-images.githubusercontent.com/19311462/209553541-92b323e3-bdfc-4e79-a992-13c2fc7e8434.png) |
+The next 4 images are the results of quantizing to 256 colours (the maximum palette size for the quantizers). Neu and Wu are close, with Wu looking slightly better. SColorQ produced the more banding and took a really (really) long time to run.
+| Neu Quant 256 Colour | Wu 256 Colour |
+| -------------------- | ------------- |
+![Written_QuantizedNeu_256Colours](https://user-images.githubusercontent.com/19311462/209553513-70b65f2a-7d9d-4826-af0a-6a12b4d641c3.png) | ![Written_QuantizedWu_256Colours](https://user-images.githubusercontent.com/19311462/209553541-92b323e3-bdfc-4e79-a992-13c2fc7e8434.png) |
+
+| SColorQ 256 Colour | Fixed 256 Colour |
+| ------------------ | ---------------- |
+![Written_QuantizedSpatial_256Colours](https://user-images.githubusercontent.com/19311462/209553528-4012c526-d208-465d-84b2-65ea7d5c57f9.png) | ![Written_QuantizedFixed_256Colours](https://user-images.githubusercontent.com/19311462/209577723-8009b155-9c81-4f59-b49c-5e410fdcc52d.png) |
+
+The story changes a bit when we reduce the number colours to 32. Here you can see SColorQ easily winning.
+
 
 | NeuQuant 4 Colour | SColorQ 4 Colour |
 | ----------------- | ---------------- |
