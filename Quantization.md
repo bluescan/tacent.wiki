@@ -9,7 +9,7 @@ Below are some tests quantizing the same source image using the different method
 | -------------- |
 ![Dock512](https://user-images.githubusercontent.com/19311462/209552671-58e18610-f528-4233-96ed-69891f9825db.png)
 
-The next 4 images are the results of quantizing to 256 colours (the maximum palette size for the quantizers). Neu and Wu both did a great job. Wu looks like it spead the blue banding out a bit more, while Neu has a smoother gradient except where the sky goes to white. It is unclear to me which one looks better. SColorQ produced the most banding (of the 3 adaptive methods) and took a really (really) long time to run.
+The next 4 images are the results of quantizing to 256 colours (the maximum palette size for the quantizers). Neu and Wu both did a great job. Wu looks like it spead the blue banding out a bit more, while Neu has a smoother gradient except where the sky gets brighter. It is unclear to me which one looks better. SColorQ produced the most banding (of the 3 adaptive methods) and took a really (really) long time to run.
 | Neu Quant 256 Colour | Wu 256 Colour |
 | -------------------- | ------------- |
 ![Written_QuantizedNeu_256Colours](https://user-images.githubusercontent.com/19311462/209553513-70b65f2a-7d9d-4826-af0a-6a12b4d641c3.png) | ![Written_QuantizedWu_256Colours](https://user-images.githubusercontent.com/19311462/209553541-92b323e3-bdfc-4e79-a992-13c2fc7e8434.png) |
