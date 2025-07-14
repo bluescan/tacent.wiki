@@ -30,10 +30,10 @@ Sub classes start with the following prefixes to identify them:
 ## Supported Units
 
 * tuBoolState
-A binary unit that is either on or off. Think buttons and switches. No intermediate states. The tuBoolState has a current state boolean member as well as an event queue of state changes to be processed.
+A binary unit that is either on or off. Think buttons and switches. No intermediate states. The tuBoolState has a current state boolean member, a polling state boolean member, as well as an event queue of state changes to be processed which when applied will bring the current state 'up to date' with the polling (raw) state.
 
 * tuMultiState  
-An input unit with multiple input states. Things like a button that responds to different pressure levels. The tuBoolState has a current state boolean member as well as an event queue of state changes to be processed.
+An input unit with multiple input states. Things like a button that responds to different pressure levels. The tuMultiState has a current state enum member, a polling state enum member, as well as an event queue of state changes to be processed which when applied will bring the current state 'up to date' with the polling (raw) state.
 
 * tuAxis  
 An input unit that contains a value in [-1.0, 1.0]. Things like a trigger are made of one of these. Things like a joystick are made of two of these. 
@@ -50,7 +50,7 @@ Contains a single tuBoolState. Buttons always return to their default off state 
 Contains a single tuBoolState. Switches remain in the state they're set to last. On or off.
 
 * tcDirectionPad  
-D-Pads are made of dependent tuBoolean units, one for each or the 4 cardinal directions. They are dependent because they are mechanically restricted from all being pressed at the same time. Typically only one or two of the 4 buttons may be simultaneously engaged (at 45 degrees). They all return to the off state if no physical input.
+D-Pads are made of dependent tuBoolState units, one for each or the 4 cardinal directions. They are dependent because they are mechanically restricted from all being pressed at the same time. Typically only one or two of the 4 direction buttons may be simultaneously engaged (at 45 degrees some support 2). They all return to the off state if no physical input.
 
 * tcTrigger  
 Made up of a single tuDisplacement. Dead-zone implemented for values close to zero, plus optional anti-jutter. Returns to 0 if no physical input applied.
@@ -68,5 +68,18 @@ Made up of a single tuDisplacement. Dials do not return to 0. Implement anti-jit
 Made up of a single tuDisplacement. Sliders do not return to 0. Implement anti-jitter but no dead zone.
 
 ## Device Manager
-The device manager (tDeviceManager) is responsible for, well, managing devices. It allows the client to register callbacks when important things happen like the addition of a new device or the removal of an existing device. Querying the attached devices is done on a separate 'polling' thread that runs at a high frequency. In this polling thread the device hardware is read using system APIs. In particular xinput on Windows, and the fcntl/joystick APIs on Linux. The polling thread then updates the units for the device in question. For units with ...
-Describe how it polls and directly updates all the devices input units. It starts a thread for the input polling for this purpose. Members are mutex protected so the main thread can read the devices components.
+The device manager (tDeviceManager) is responsible for, well, managing devices. It allows the client to register callbacks when important things happen like the addition of a new device or the removal of an existing device. Querying the attached devices is done on a separate 'polling' thread.
+
+### Polling Thread
+The polling thread runs at a high frequency -- user configureable but hundreds or even 1000Hz is not unreasonable. In this polling thread the device hardware is read using system APIs. In particular xinput on Windows, and the fcntl/joystick APIs on Linux. The polling thread then updates the units for the device in question. For units with 'state' in their name, the polling (raw) state is updated and an event is added if the polling state has changed from the previous poll. This allows things like button presses and releases to 'not be missed' if they happen so quickly that they are within a single main thread update. Updating of the input units, including event queues, are protected by mutexes.
+
+### Main Thread
+Main thread updates are typically much slower -- in the order of 60Hz. The client of tDeviceManager is responsible for registering callbacks that it cares about (like device connection/disconnection) on construction (which starts up the polling thread), calling an 'Update' function periodically (usually at the current framerate), and reading any values from the devices it cares about. The destructor will automatically perform any required shutdown including stopping the polling thread.  
+
+Any connection/disconnection callbacks are called in the context of the main thead when the Update function is called. The update function performs the following operations:  
+* Process a single event on any units that have the word 'state' in them. It is important that only one is done at a time so the main loop can respond to any changes. Over multiple frames it will eventually 'catch up' to the polling state. This ensures the main thread has a chance to react to any 'twitchy' state changes that were quicker than 33 or 16 milliseconds in duration.
+* Process any dead-zones for all tuAxis and tuDisplacement units.
+* Process anti-jitter for all tuAxis and tuDisplacement units.
+After the update call, the client is free to read any component of any device it feels like directly. The read calls of all the components also use mutexes to ensure consistent data and no collisions with updates from the polling thread.
+
+Note that we _could_ do things like dead-zone/anti-jitter calculations in the polling thread at the higher frequency but since there are no 'state changes' to manage, the result would be the same. It therefore makes sense to do these in the main thread update call. The polling thread should be as fast and efficient as possible. The main thread update also cares about 'components' and the dependencies between the different units. In the joystick component, for example, the update call knows that the two tuAxis units are dependent on each other and can make the dead-zone a proper circle rather than a square. A square is what you'd get if the axes were treated independently. The polling thread also cares about 'components'. It is important that all the units of a component get updated 'atomically'. This keeps things like the two axes perfectly in sync with each other when the main thread update does it's work.
