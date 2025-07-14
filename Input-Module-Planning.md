@@ -27,6 +27,8 @@ Sub classes start with the following prefixes to identify them:
 * tc : Tacent Input Component.
 * tu : Tacent Input Unit.
 
+The device manager pulls all this together and is the workhorse of the system. It is described below.
+
 ## Supported Units
 
 * tuBoolState
