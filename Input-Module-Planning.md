@@ -29,11 +29,11 @@ Sub classes start with the following prefixes to identify them:
 
 ## Supported Units
 
-* tuBoolean  
-A binary unit that is either on or off. Think buttons and switches. No intermediate states.
+* tuBoolState
+A binary unit that is either on or off. Think buttons and switches. No intermediate states. The tuBoolState has a current state boolean member as well as an event queue of state changes to be processed.
 
 * tuMultiState  
-An input unit with multiple input states. Things like a button that responds to different pressure levels.
+An input unit with multiple input states. Things like a button that responds to different pressure levels. The tuBoolState has a current state boolean member as well as an event queue of state changes to be processed.
 
 * tuAxis  
 An input unit that contains a value in [-1.0, 1.0]. Things like a trigger are made of one of these. Things like a joystick are made of two of these. 
@@ -44,10 +44,10 @@ An input unit that reports a value in [0.0, 1.0]. Displacement units do not retu
 ## Supported Components
 
 * tcButton  
-Contains a single tuBoolean. Buttons always return to their default off state when not physically held down.
+Contains a single tuBoolState. Buttons always return to their default off state when not physically held down.
 
 * tcSwitch  
-Contains a single tuBoolean. Switches remain in the state they're set to last. On or off.
+Contains a single tuBoolState. Switches remain in the state they're set to last. On or off.
 
 * tcDirectionPad  
 D-Pads are made of dependent tuBoolean units, one for each or the 4 cardinal directions. They are dependent because they are mechanically restricted from all being pressed at the same time. Typically only one or two of the 4 buttons may be simultaneously engaged (at 45 degrees). They all return to the off state if no physical input.
@@ -68,4 +68,5 @@ Made up of a single tuDisplacement. Dials do not return to 0. Implement anti-jit
 Made up of a single tuDisplacement. Sliders do not return to 0. Implement anti-jitter but no dead zone.
 
 ## Device Manager
+The device manager (tDeviceManager) is responsible for, well, managing devices. It allows the client to register callbacks when important things happen like the addition of a new device or the removal of an existing device. Querying the attached devices is done on a separate 'polling' thread that runs at a high frequency. In this polling thread the device hardware is read using system APIs. In particular xinput on Windows, and the fcntl/joystick APIs on Linux. The polling thread then updates the units for the device in question. For units with ...
 Describe how it polls and directly updates all the devices input units. It starts a thread for the input polling for this purpose. Members are mutex protected so the main thread can read the devices components.
