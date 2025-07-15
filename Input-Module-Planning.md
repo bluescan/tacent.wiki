@@ -2,8 +2,7 @@
 
 The next module for Tacent is going to be for controller and gamepad input.
 
-The Input Module handles retrieving input from various devices including gamepads that may be attached. A few definitions are helpful to describe the
-types and nomenclature used in this module. We'll start from the top-down.
+The Input Module handles retrieving input from various devices including gamepads that may be attached. A few definitions are helpful to describe the types and nomenclature used in this module. We'll start from the top-down.
 
 ## Controller
 A controller is a hardware device attached to your computer that supports providing the computer with one or more forms of input. Usually the word controller is used in the context of gaming. An example controller is a 'gamepad'. We use gamepad to mean the canonical gaming input contoller with two joysticks, a d-pad, 4 face buttons, 2 triggers and 2 bumbers (essentially a 360 controller). There is a one-to-one mapping between the specific tController sub-class and a physical device. The tController base class provides common functionality for a sub-classed tController type. Currently the only supported controller is a gamepad (360 controller, 8BitDo, etc). A possible additinal controller would be a RacingWheel. All instances of a tController have a unique identifier in case multiple are plugged in simultaneously. Controllers contain one or more "components" described below.
