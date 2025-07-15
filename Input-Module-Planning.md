@@ -25,7 +25,7 @@ Sub classes start with the following prefixes to identify them:
 * tComp : Tacent Input Component.
 * tUnit : Tacent Input Unit.
 
-The controller manager pulls all this together and is the workhorse of the system. It is described below.
+The input system (tInputSystem) pulls all this together and is the workhorse of the system. It is described below.
 
 ## Supported Units
 
@@ -39,7 +39,7 @@ An input unit with multiple input states. Things like a button that responds to 
 An input unit that contains a value in [-1.0, 1.0]. Components like a joystick are made up of two of these. 
 
 * tUnitDisp
-An input unit that reports a value in [0.0, 1.0]. Displacement units may or may not return to any default/resting position if untouched. Components that use these may need anti-jitter and/or dead-zones to be implemented, but this depends on that particular component rather than tUnitDisplacement. Components that use a tUnitDisp include sliders, triggers (return), and dials.
+An input unit that reports a value in [0.0, 1.0]. Displacement units may or may not return to any default/resting position if untouched. Components that use these may need anti-jitter and/or dead-zones to be implemented, but this depends on that particular component rather than tUnitDisp. Components that use a tUnitDisp include sliders, triggers (return), and dials.
 
 ## Supported Components
 
@@ -49,7 +49,7 @@ Contains a single tUnitBoolState. Buttons always return to their default off sta
 * tCompSwitch  
 Contains a single tUnitBoolState. Switches remain in the state they're set to last. On or off.
 
-* tCompDirectionPad  
+* tCompDirPad  
 D-Pads are made of dependent tUnitBoolState units, one for each or the 4 cardinal directions. They are dependent because they are mechanically restricted from all being pressed at the same time. Typically only one or two of the 4 direction buttons may be simultaneously engaged (at 45 degrees some support 2). They all return to the off state if no physical input.
 
 * tCompTrigger  
@@ -67,14 +67,14 @@ Made up of a single tUnitDisp. Dials do not return to 0. Implement anti-jitter b
 * tCompSlider  
 Made up of a single tUnitDisp. Sliders do not return to 0. Implement anti-jitter but no dead-zone.
 
-## Controller Manager
-The controller manager (tControllerManager) is responsible for, well, managing controllers. It allows the client to register callbacks when important things happen like the addition of a new controller or the removal of an existing one. Querying the attached controllers is done on a separate 'polling' thread.
+## Input System
+The input system (tInputSystem) is responsible for managing controllers. It allows the client to register callbacks when important things happen like the addition of a new controller or the removal of an existing one. Querying the attached controllers is done on a separate 'polling' thread.
 
 ### Polling Thread
 The polling thread runs at a high frequency -- user configureable but hundreds or even 1000Hz is not unreasonable. In this polling thread the controller hardware is read using system APIs. In particular xinput on Windows, and the fcntl/joystick APIs on Linux. The polling thread then updates the units for the controller in question. For units with 'state' in their name, the polling (raw) state is updated and an event is added if the polling state has changed from the previous poll. This allows things like button presses and releases to 'not be missed' if they happen so quickly that they are within a single main thread update. Updates to the input units, including event queues, are protected by mutexes.
 
 ### Main Thread
-Main thread updates are typically much slower -- in the order of 60Hz. The client of tControllerManager is responsible for registering callbacks that it cares about (like controller connection/disconnection) on construction (which starts up the polling thread), calling an 'Update' function periodically (usually at the current framerate), and reading any values from the controllers it cares about. The destructor will automatically perform any required shutdown including stopping the polling thread.  
+Main thread updates are typically much slower -- in the order of 60Hz. The client of tInputSystem is responsible for registering callbacks that it cares about (like controller connection/disconnection) on construction (which starts up the polling thread), calling an 'Update' function periodically (usually at the current framerate), and reading any values from the controllers it cares about. The destructor will automatically perform any required shutdown including stopping the polling thread.  
 
 Any connection/disconnection callbacks are called in the context of the main thead when the Update function is called. The update function performs the following operations:  
 * Call and client callbacks that are registered for controller connection/disconnection.
