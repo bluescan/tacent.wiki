@@ -33,7 +33,7 @@ The input system (tInputSystem) pulls all this together and is the workhorse of 
 A binary unit that is either on or off. Think buttons and switches. No intermediate states. The tUnitDiscreteBool has a current state boolean member, a polling state boolean member, as well as an event queue of state changes which, when processed, will bring the current state 'up to date' with the polling (raw) state.
 
 * tUnitDiscreteMulti  
-An input unit with multiple input states. Things like a button that responds to (a discrete number of) different pressure levels, or a selector like on old TVs to choose the channel. The tUnitDiscreteMulti has a current state enum member, a polling state enum member, as well as an event queue of state changes which, when processed, will bring the current state 'up to date' with the polling (raw) state.
+An input unit with multiple input states. Things like a button that responds to (a discrete number of) different pressure levels, or a selector like on old TVs to choose the channel. The tUnitDiscreteMulti has a current state enum member, a polling state enum member, as well as an event queue of state changes which, when processed, will bring the current state 'up to date' with the polling (raw) state. Note that pressure-sensitive buttons aren't really a thing any more, so we'll stick with selectors.
 
 * tUnitContinuousAxis  
 An input unit that contains a value in [-1.0, 1.0]. Components like a joystick are made up of two of these.
@@ -48,9 +48,6 @@ An input unit for things like wheels that may be turned more than a full rotatio
 
 * tCompButton  
 Contains a single tUnitDiscreteBool. Buttons always return to their default off state when not physically held down.
-
-* tCompPressureButton  
-Contains a single tUnitDiscreteMulti.
 
 * tCompSelector  
 Contains a single tUnitDiscreteMulti. Airplanes have this sort of selector component. Some coffee machines as well. And of course old TV channel selectors.
