@@ -41,8 +41,8 @@ An input unit that contains a value in [-1.0, 1.0]. Components like a joystick a
 * tUnitContinuousDisp  
 An input unit that reports a value in [0.0, 1.0]. Displacement units may or may not return to any default/resting position if untouched. Components that use these may need anti-jitter and/or dead-zones to be implemented, but this depends on the particular component rather than tUnitContinuousDisp. Components that use a tUnitContinuousDisp include sliders, triggers (return), and dials.
 
-* tUnitContinuousWinding  
-An input unit for things like wheels that may be turned more than a full rotation in either direction. Scrubbers and some volume controls may follow this pattern as well. The angle or displacement of these units is unbound: [-inf, inf]
+* tUnitContinuousWind  
+An input unit for things like wheels that may be turned more than a full rotation in either direction. Scrubbers and some volume controls may follow this pattern as well. The angle or displa3cement of these units is unbound: [-inf, inf]
 
 ## Supported Components
 
@@ -74,10 +74,10 @@ Made up of a single tUnitContinuousDisp. Dials do not return to 0. Implement ant
 Made up of a single tUnitContinuousDisp. Sliders do not return to 0. Implement anti-jitter but no dead-zone.
 
 * tCompWheel  
-Made of a tUnitContinuousWinding.
+Made of a tUnitContinuousWind.
 
 * tCompScrubber  
-Made of a tUnitContinuousWinding.
+Made of a tUnitContinuousWind.
 
 
 ## Input System
