@@ -25,7 +25,7 @@ Sub classes start with the following prefixes to identify them:
 * tComp : Tacent Input Component.
 * tUnit : Tacent Input Unit.
 
-The input system (tInputSystem) pulls all this together and is the workhorse of the system. It is described farther down.
+The input controller system (tControllerSystem) pulls all this together and is the workhorse of the system. It is described farther down.
 
 ## Supported Units
 
@@ -81,7 +81,7 @@ Made of a tUnitContinuousWind.
 
 
 ## Input System
-The input system (tInputSystem) is responsible for managing controllers. It allows the client to register callbacks when important things happen like the addition of a new controller or the removal of an existing one. A particular model of controller has specifications detailing how quickly it can sample user input. From what I can tell this sampling rate applies to all components of the controller at once. Querying the attached controllers by the input system is done on a separate 'polling' thread.
+The input controller system (tControllerSystem) is responsible for managing controllers. It allows the client to register callbacks when important things happen like the addition of a new controller or the removal of an existing one. A particular model of controller has specifications detailing how quickly it can sample user input. From what I can tell this sampling rate applies to all components of the controller at once. Querying the attached controllers by the input system is done on a separate 'polling' thread.
 
 ### Hardware Sampling Rate
 Controllers vary quite a bit in terms of the hardware, and in particular the DACs, used for sampling the analog components like joystick deflections. An example of a not particularly fast controller sampling rate is 125Hz for the XBoxOne controller. An example of a fast controller polling rate is 1000Hz for the 8BitDo controllers. This number is quite important in terms of determining an appropriate polling frequency.
@@ -90,7 +90,7 @@ Controllers vary quite a bit in terms of the hardware, and in particular the DAC
 The polling thread runs at a high frequency -- user configureable but hundreds of Hz is not unreasonable. In this polling thread the controller hardware is read using system APIs. In particular xinput on Windows, and the fcntl/joystick APIs on Linux. The polling thread then updates the units for the controller in question. For units with 'discrete' in their name, the polling (raw) state is updated and an event is queued if the polling state has changed from the previous poll. This allows things like button presses and releases to 'not be missed' if they happen so quickly that they are within a single main thread update. Updates to the input units, including event queues, are protected by mutexes. The required polling thread frequency is described below.
 
 ### Main Thread
-Main thread updates are typically slower -- in the order of 60Hz. The client of tInputSystem is responsible for registering callbacks that it cares about (like controller connection/disconnection) on construction (which starts up the polling thread), calling an 'Update' function periodically (usually at the current framerate), and reading any values from the controllers it cares about. The destructor will automatically perform any required shutdown including stopping the polling thread. An example main thread update rate may be 60Hz if it's running at 60fps.  
+Main thread updates are typically slower -- in the order of 60Hz. The client of tControllerSystem is responsible for registering callbacks that it cares about (like controller connection/disconnection) on construction (which starts up the polling thread), calling an 'Update' function periodically (usually at the current framerate), and reading any values from the controllers it cares about. The destructor will automatically perform any required shutdown including stopping the polling thread. An example main thread update rate may be 60Hz if it's running at 60fps.  
 
 Any connection/disconnection callbacks are called in the context of the main thead when the Update function is called. The update function performs the following operations:  
 * Call and client callbacks that are registered for controller connection/disconnection.
