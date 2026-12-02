@@ -28,4 +28,4 @@ Install cmake. Don't use apt. It's a few versions behind. cmake.org does supply 
 
 # Windows
 
-Install both VS Code and Visual Studio 2022. Open the tacent directory in VS Code and choose the Visual Studio generator. F7 to build, F5 to run the unit tests.
+Install both VS Code and Visual Studio 2026. Open the tacent directory in VS Code and choose the Visual Studio generator. F7 to build, F5 to run the unit tests.
