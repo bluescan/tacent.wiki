@@ -1,9 +1,10 @@
 How to build Tacent and run the unit tests.
 
-# Ubuntu/Kubuntu
+# Ubuntu/Kubuntu/WSL2Ubuntu
 
     sudo apt update
-    sudo apt install build-essential     # For GCC
+    sudo apt install build-essential     # For gcc (C Compiler)
+    sudo apt install g++                 # For g++ (C++ Compiler)
     sudo apt-get install git
     sudo apt-get install clang           # OPTIONAL
     sudo apt-get install ninja-build
